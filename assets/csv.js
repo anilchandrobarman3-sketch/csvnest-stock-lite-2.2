@@ -1,0 +1,1 @@
+const CSV={toCSV:function(rows,delimiter=','){return rows.map(r=>r.map(v=>{const s=String(v??'');return s.includes(delimiter)||s.includes('\n')?`"${s.replace(/"/g,'""')}"`:s}).join(delimiter)).join('\n');}};

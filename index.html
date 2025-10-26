@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSVNest Stock Lite 2.2</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>CSVNest <span class="lite">Stock Lite</span> <small>v2.2</small></h1>
+    <div>
+      <button id="uploadBtn" class="btn primary">ফাইল আপলোড</button>
+      <input type="file" id="fileInput" multiple accept=".jpg,.png,.svg,.jpeg" hidden>
+    </div>
+  </header>
+
+  <section class="controls">
+    <h2>Advance Metadata Controls</h2>
+
+    <div class="slider-group">
+      <label>Title Length <span id="titleValue">120</span> Characters</label>
+      <input type="range" id="titleLength" min="10" max="120" value="120">
+    </div>
+
+    <div class="slider-group">
+      <label>Description Character Length <span>150 Characters (Fixed)</span></label>
+      <input type="range" min="150" max="150" value="150" disabled>
+    </div>
+
+    <div class="slider-group">
+      <label>Keywords Count <span id="keywordValue">50</span> Keywords</label>
+      <input type="range" id="keywordCount" min="5" max="50" value="50">
+    </div>
+
+    <div class="bulk-group">
+      <label>Bulk: add keyword</label>
+      <div class="inline-input">
+        <input type="text" id="bulkKeywordInput" placeholder="e.g., vector, minimalist, background">
+        <button id="bulkKeywordBtn" class="btn small">Add</button>
+      </div>
+      <p class="hint">নতুন কীওয়ার্ড সব ফাইলের বিদ্যমান কীওয়ার্ডে যুক্ত হবে। ডুপ্লিকেট অটোমেটিক মুছে যাবে।</p>
+    </div>
+  </section>
+
+  <section id="output" class="output hidden">
+    <table id="fileTable">
+      <thead>
+        <tr><th>File</th><th>Title</th><th>Keywords</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="exportBtn" class="btn primary">Export CSV</button>
+  </section>
+
+  <script src="assets/csv.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
